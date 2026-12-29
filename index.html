@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso de impresión 3D gratis y abierto · curso3d.es</title>
+<meta name="description" content="Curso abierto y gratuito de introducción a la impresión y el diseño 3D: proceso, filamentos, laminadores, uso y mantenimiento de la impresora, fallos frecuentes y diseño 3D. Formación para centros y profesorado.">
+<link rel="canonical" href="https://curso3d.es/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Curso de impresión 3D gratis y abierto">
+<meta property="og:description" content="Aprende impresión 3D desde cero con un curso abierto, a tu ritmo. Y si eres un centro o docente, formación a medida.">
+<meta property="og:url" content="https://curso3d.es/">
+<meta name="theme-color" content="#c2410c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Curso de introducción a la impresión y el diseño 3D",
+  "description": "Curso abierto y gratuito de impresión 3D: proceso, filamentos, laminadores, uso de la impresora, mantenimiento, fallos y diseño 3D.",
+  "provider": { "@type": "Person", "name": "Jose Antonio Vacas (javacasm)", "url": "https://github.com/javacasm" },
+  "isAccessibleForFree": true,
+  "inLanguage": "es",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+}
+</script>
+<!--
+  LANDING curso3d.es · v0.2.0 (prueba)
+  Rellena con los textos de curso3d.es. Para reutilizarla en otro dominio
+  (cursopython.es, cursorobotica.es...) cambia los bloques marcados con
+  [CAMBIAR] y deja la estructura, los estilos y los scripts tal cual.
+  Pendiente antes de publicar: registrar el dominio, conectar el formulario
+  de correo, poner los enlaces de afiliado reales y las páginas legales.
+-->
+<style>
+  :root{
+    --fondo:#fffaf5; --superficie:#ffffff; --superficie-2:#fdf1e7;
+    --texto:#292018; --texto-suave:#6b5d4f; --borde:#ecd9c8;
+    --acento:#c2410c; --acento-2:#9a3412; --sobre-acento:#ffffff;
+    --ok:#166534; --sombra:0 10px 30px rgba(154,52,18,.10);
+    --radio:16px; --ancho:1080px; --letra:17px;
+  }
+  html[data-tema="oscuro"]{
+    --fondo:#171210; --superficie:#221a15; --superficie-2:#2b2019;
+    --texto:#f3e9df; --texto-suave:#c4ae9a; --borde:#3d2d22;
+    --acento:#fb923c; --acento-2:#fdba74; --sobre-acento:#2b1608;
+    --ok:#4ade80; --sombra:0 10px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--fondo); color:var(--texto);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:var(--letra); line-height:1.6;
+  }
+  a{color:var(--acento-2)}
+  html[data-tema="oscuro"] a{color:var(--acento)}
+  .contenedor{max-width:var(--ancho); margin:0 auto; padding:0 20px}
+
+  /* Cabecera */
+  header{
+    position:sticky; top:0; z-index:10;
+    background:var(--superficie); border-bottom:1px solid var(--borde);
+  }
+  .cabecera{display:flex; align-items:center; gap:14px; padding:10px 0; flex-wrap:wrap}
+  .marca{font-weight:800; font-size:1.15rem; color:var(--texto); text-decoration:none; letter-spacing:-.02em}
+  .marca .punto{color:var(--acento)}
+  .version{
+    font-size:.78rem; font-weight:700; color:var(--acento-2);
+    background:var(--superficie-2); border:1px solid var(--borde);
+    border-radius:999px; padding:2px 10px;
+  }
+  html[data-tema="oscuro"] .version{color:var(--acento)}
+  nav.principal{display:flex; gap:16px; margin-left:auto; flex-wrap:wrap}
+  nav.principal a{color:var(--texto-suave); text-decoration:none; font-weight:600; font-size:.95rem}
+  nav.principal a:hover{color:var(--acento-2)}
+  .controles{display:flex; gap:6px; align-items:center}
+  .controles button{
+    font:inherit; font-size:.9rem; font-weight:700; cursor:pointer;
+    background:var(--superficie-2); color:var(--texto);
+    border:1px solid var(--borde); border-radius:10px; padding:5px 11px;
+  }
+  .controles button:hover{border-color:var(--acento)}
+
+  /* Portada */
+  .portada{padding:64px 0 40px; text-align:center}
+  .etiqueta{
+    display:inline-block; font-size:.85rem; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--acento-2);
+    background:var(--superficie-2); border:1px solid var(--borde);
+    border-radius:999px; padding:4px 14px; margin-bottom:18px;
+  }
+  html[data-tema="oscuro"] .etiqueta{color:var(--acento)}
+  h1{font-size:clamp(2rem,5.4vw,3.2rem); line-height:1.12; margin:0 0 18px; letter-spacing:-.02em}
+  h1 .resalte{color:var(--acento)}
+  .entradilla{font-size:1.18rem; color:var(--texto-suave); max-width:720px; margin:0 auto 30px}
+  .botones{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  .boton{
+    display:inline-block; font-weight:700; text-decoration:none; cursor:pointer;
+    border-radius:12px; padding:13px 26px; font-size:1.02rem; border:2px solid var(--acento);
+  }
+  .boton.principal{background:var(--acento); color:var(--sobre-acento)}
+  .boton.principal:hover{background:var(--acento-2); border-color:var(--acento-2)}
+  html[data-tema="oscuro"] .boton.principal:hover{background:var(--acento); border-color:var(--acento)}
+  .boton.secundario{background:transparent; color:var(--acento-2)}
+  html[data-tema="oscuro"] .boton.secundario{color:var(--acento)}
+  .boton.secundario:hover{background:var(--superficie-2)}
+  .garantias{
+    display:flex; gap:10px 26px; justify-content:center; flex-wrap:wrap;
+    margin-top:30px; color:var(--texto-suave); font-size:.95rem; font-weight:600;
+  }
+  .garantias span::before{content:"✓ "; color:var(--ok); font-weight:800}
+
+  /* Secciones */
+  section{padding:44px 0}
+  section.alterna{background:var(--superficie); border-top:1px solid var(--borde); border-bottom:1px solid var(--borde)}
+  h2{font-size:clamp(1.5rem,3.4vw,2rem); margin:0 0 10px; letter-spacing:-.01em}
+  .subtitulo{color:var(--texto-suave); max-width:760px; margin:0 0 28px}
+  .rejilla{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px}
+  .tarjeta{
+    background:var(--superficie); border:1px solid var(--borde);
+    border-radius:var(--radio); padding:22px; box-shadow:var(--sombra);
+  }
+  section.alterna .tarjeta{background:var(--fondo)}
+  .tarjeta h3{margin:0 0 8px; font-size:1.1rem}
+  .tarjeta p{margin:0; color:var(--texto-suave)}
+  .tarjeta .icono{font-size:1.7rem; display:block; margin-bottom:10px}
+  .precio{font-size:1.6rem; font-weight:800; color:var(--acento); margin:10px 0 4px}
+  .precio small{font-size:.9rem; color:var(--texto-suave); font-weight:600}
+  ul.limpia{list-style:none; margin:14px 0 0; padding:0}
+  ul.limpia li{padding:4px 0 4px 26px; position:relative; color:var(--texto-suave)}
+  ul.limpia li::before{content:"✓"; position:absolute; left:2px; color:var(--ok); font-weight:800}
+
+  /* Temario */
+  ol.temario{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px}
+  ol.temario li{
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--superficie); border:1px solid var(--borde);
+    border-radius:12px; padding:16px 18px;
+  }
+  ol.temario .num{
+    flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+    background:var(--superficie-2); color:var(--acento-2);
+    font-weight:800; display:flex; align-items:center; justify-content:center;
+  }
+  html[data-tema="oscuro"] ol.temario .num{color:var(--acento)}
+  ol.temario strong{display:block}
+  ol.temario span{color:var(--texto-suave); font-size:.95rem}
+
+  /* Aviso de afiliación */
+  .aviso{
+    background:var(--superficie-2); border:1px solid var(--borde);
+    border-radius:12px; padding:16px 20px; color:var(--texto-suave); font-size:.95rem;
+    margin-top:22px;
+  }
+
+  /* Formulario */
+  form.captura{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+  form.captura input[type="email"]{
+    flex:1 1 260px; font:inherit; padding:13px 16px; border-radius:12px;
+    border:1px solid var(--borde); background:var(--superficie); color:var(--texto);
+  }
+  form.captura button{font:inherit}
+  .letra-pequena{font-size:.85rem; color:var(--texto-suave); margin-top:10px}
+
+  /* FAQ */
+  details{
+    background:var(--superficie); border:1px solid var(--borde);
+    border-radius:12px; padding:16px 20px; margin-bottom:12px;
+  }
+  section.alterna details{background:var(--fondo)}
+  summary{font-weight:700; cursor:pointer}
+  details p{color:var(--texto-suave); margin:10px 0 2px}
+
+  footer{
+    border-top:1px solid var(--borde); background:var(--superficie);
+    padding:34px 0 44px; color:var(--texto-suave); font-size:.93rem;
+  }
+  footer nav{display:flex; gap:18px; flex-wrap:wrap; margin:12px 0}
+  footer a{color:var(--texto-suave)}
+
+  @media (max-width:640px){
+    .portada{padding:40px 0 26px}
+    nav.principal{display:none}
+    .cabecera{gap:8px}
+    .botones .boton{width:100%; text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor cabecera">
+    <!-- [CAMBIAR] marca del dominio -->
+    <a class="marca" href="#">curso3d<span class="punto">.es</span></a>
+    <span class="version" title="Versión de esta página">v0.2.0</span>
+    <nav class="principal" aria-label="Secciones">
+      <a href="#curso">El curso</a>
+      <a href="#temario">Temario</a>
+      <a href="#kit">Qué necesitas</a>
+      <a href="#centros">Para centros</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <div class="controles">
+      <button type="button" id="btn-tema" aria-label="Cambiar tema claro u oscuro">🌙</button>
+      <button type="button" id="btn-menos" aria-label="Reducir tamaño de letra">A−</button>
+      <button type="button" id="btn-mas" aria-label="Aumentar tamaño de letra">A+</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- [CAMBIAR] portada: titular, entradilla y botones -->
+  <div class="contenedor portada">
+    <span class="etiqueta">Curso abierto y gratuito</span>
+    <h1>Aprende impresión 3D <span class="resalte">desde cero</span>, a tu ritmo</h1>
+    <p class="entradilla">
+      Un curso abierto de introducción a la impresión y el diseño 3D, pensado para quien
+      empieza y para el profesorado que quiere llevarlo al aula. Sin registro, sin coste
+      y con licencia libre: el temario completo está a un clic.
+    </p>
+    <div class="botones">
+      <a class="boton principal" href="https://javacasm.github.io/Curso3D/">Empezar el curso gratis</a>
+      <a class="boton secundario" href="#centros">Formación para mi centro</a>
+    </div>
+    <div class="garantias">
+      <span>Licencia CC BY-SA 4.0</span>
+      <span>Sin registro</span>
+      <span>Actualizado y en abierto</span>
+      <span>Hecho por un formador en activo</span>
+    </div>
+  </div>
+
+  <!-- [CAMBIAR] para quién es -->
+  <section id="curso" class="alterna">
+    <div class="contenedor">
+      <h2>¿Para quién es este curso?</h2>
+      <p class="subtitulo">Para quien tiene una impresora 3D —o está pensando en comprarla— y quiere
+      pasar de imprimir llaveros a entender de verdad el proceso completo.</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">🧑‍🎓</span>
+          <h3>Si empiezas de cero</h3>
+          <p>Ruta ordenada desde qué es imprimir en 3D hasta diseñar tus propias piezas,
+          sin dar por sabido ningún término técnico.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">🏫</span>
+          <h3>Si eres docente</h3>
+          <p>Material reutilizable en el aula con licencia libre, actividades y la
+          experiencia de cursos reales con profesorado detrás.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">🛠️</span>
+          <h3>Si ya imprimes</h3>
+          <p>Laminadores, mantenimiento, diagnóstico de fallos y técnicas para mejorar
+          la calidad y no tirar filamento a la basura.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- [CAMBIAR] temario -->
+  <section id="temario">
+    <div class="contenedor">
+      <h2>Qué vas a aprender</h2>
+      <p class="subtitulo">Diez bloques, del proceso completo a tu primer diseño. El curso entero,
+      con sus ejercicios y referencias, está en abierto.</p>
+      <ol class="temario">
+        <li><span class="num">0</span><div><strong>Introducción</strong><span>Qué es la impresión 3D y qué se puede hacer con ella.</span></div></li>
+        <li><span class="num">1</span><div><strong>El proceso de impresión</strong><span>De la idea a la pieza: las fases y dónde suele fallar cada una.</span></div></li>
+        <li><span class="num">2</span><div><strong>Modelos y filamentos</strong><span>Dónde encontrar modelos, tipos de filamento y también impresión en resina.</span></div></li>
+        <li><span class="num">3</span><div><strong>Laminadores</strong><span>Preparar la pieza: capas, soportes, relleno y ajustes que importan.</span></div></li>
+        <li><span class="num">4</span><div><strong>La impresora</strong><span>Estructura, montaje y puesta en marcha sin miedo.</span></div></li>
+        <li><span class="num">5</span><div><strong>Uso de la impresora</strong><span>Imprimir bien en el día a día, también en multicolor.</span></div></li>
+        <li><span class="num">6</span><div><strong>Mejoras y técnicas</strong><span>Acabados, piezas funcionales y trucos de taller.</span></div></li>
+        <li><span class="num">7</span><div><strong>Mantenimiento y control</strong><span>Cuidados para que la máquina dure y no te deje tirado.</span></div></li>
+        <li><span class="num">8</span><div><strong>Fallos de impresión</strong><span>Diagnosticar el problema por el síntoma y arreglarlo.</span></div></li>
+        <li><span class="num">9</span><div><strong>Diseño 3D</strong><span>Crear tus propias piezas a medida, no solo descargarlas.</span></div></li>
+      </ol>
+      <p style="margin-top:26px">
+        <a class="boton principal" href="https://javacasm.github.io/Curso3D/">Ver el curso completo</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- [CAMBIAR] kit recomendado: aquí irán los enlaces de afiliado reales -->
+  <section id="kit" class="alterna">
+    <div class="contenedor">
+      <h2>Qué necesitas para empezar</h2>
+      <p class="subtitulo">Poco. Una impresora de filamento fiable, un par de bobinas y herramientas
+      básicas. Esto es lo que recomiendo porque es lo que uso y lo que monto en los cursos.</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">🖨️</span>
+          <h3>La impresora</h3>
+          <p>Para empezar, una FDM moderna y cerrada de problemas: la que uso a diario es una
+          Bambu Lab A1 con AMS lite para imprimir en color. En el curso comparamos opciones
+          y también la impresión en resina.</p>
+          <ul class="limpia">
+            <li>Automática en la calibración: menos ajustes, más imprimir</li>
+            <li>Multicolor si te interesa, sin complicarte al principio</li>
+          </ul>
+          <p style="margin-top:16px"><a href="https://javacasm.github.io/Curso3D/">Verla en el curso →</a></p>
+        </article>
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">🧵</span>
+          <h3>Filamento y consumibles</h3>
+          <p>PLA para aprender (perdona casi todo) y PETG cuando quieras piezas más resistentes.
+          Mejor dos bobinas buenas que seis de oferta que se atascan.</p>
+          <ul class="limpia">
+            <li>PLA de marca conocida para las primeras piezas</li>
+            <li>Una bobina de PETG para piezas funcionales</li>
+          </ul>
+          <p style="margin-top:16px"><a href="https://javacasm.github.io/Curso3D/">Verlo en el curso →</a></p>
+        </article>
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">🧰</span>
+          <h3>Herramientas básicas</h3>
+          <p>Espátula, alicates de corte, pinzas, calibre y una caja seca para guardar las
+          bobinas. Con eso cubres el 95&nbsp;% del taller.</p>
+          <ul class="limpia">
+            <li>Calibre digital: medir antes de diseñar</li>
+            <li>Almacenamiento seco: el filamento húmedo imprime mal</li>
+          </ul>
+          <p style="margin-top:16px"><a href="https://javacasm.github.io/Curso3D/">Verlo en el curso →</a></p>
+        </article>
+      </div>
+      <p class="aviso">
+        <strong>Transparencia:</strong> de momento esta página no tiene enlaces de afiliado.
+        Cuando los haya, irán marcados como tales: a ti te costará lo mismo y a mí me llegará
+        una pequeña comisión que ayuda a mantener el curso abierto. Solo recomiendo material
+        que uso o que monto en mis cursos.
+      </p>
+    </div>
+  </section>
+
+  <!-- [CAMBIAR] oferta de pago: cohorte / acompañamiento -->
+  <section id="cohorte">
+    <div class="contenedor">
+      <h2>El curso es gratis. Mi tiempo, no.</h2>
+      <p class="subtitulo">El temario seguirá abierto siempre. Si quieres avanzar acompañado,
+      con corrección y sesiones en directo, apúntate a la lista de la próxima cohorte:
+      te aviso cuando abra, sin compromiso.</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h3>Curso abierto</h3>
+          <p class="precio">0&nbsp;€ <small>para siempre</small></p>
+          <ul class="limpia">
+            <li>Temario completo en abierto</li>
+            <li>Ejercicios y referencias</li>
+            <li>Licencia libre para tu aula</li>
+          </ul>
+        </article>
+        <article class="tarjeta">
+          <h3>Cohorte acompañada</h3>
+          <p class="precio">49&nbsp;€ <small>4 semanas · precio de prueba</small></p>
+          <ul class="limpia">
+            <li>Sesiones en directo y grabadas</li>
+            <li>Corrección de tus laminados y piezas</li>
+            <li>Grupo pequeño, plazas limitadas</li>
+          </ul>
+        </article>
+        <article class="tarjeta">
+          <h3>Tutoría individual</h3>
+          <p class="precio">A consultar <small>por sesión</small></p>
+          <ul class="limpia">
+            <li>Tu impresora, tus piezas, tus dudas</li>
+            <li>Puesta en marcha o diagnóstico de fallos</li>
+            <li>Online, en horario a convenir</li>
+          </ul>
+        </article>
+      </div>
+      <!-- Pendiente: conectar con el proveedor de correo (doble confirmación) -->
+      <form class="captura" action="#" method="post" aria-describedby="aviso-lista">
+        <label class="letra-pequena" for="correo" style="flex-basis:100%; margin:0">
+          Déjame tu correo y te aviso de la próxima cohorte y de las novedades del curso:
+        </label>
+        <input type="email" id="correo" name="correo" placeholder="tu@correo.es" autocomplete="email" disabled>
+        <button class="boton principal" type="submit" disabled style="opacity:.55; cursor:not-allowed">Quiero que me avises</button>
+      </form>
+      <p class="letra-pequena" id="aviso-lista">La lista de correo está en preparación y aún no recoge direcciones.
+      Cuando abra, será sin spam, con baja en un clic y según la <a href="privacidad.html">política de privacidad</a>.</p>
+    </div>
+  </section>
+
+  <!-- [CAMBIAR] formación para centros (B2B) -->
+  <section id="centros" class="alterna">
+    <div class="contenedor">
+      <h2>Impresión 3D para tu centro</h2>
+      <p class="subtitulo">Formación presencial u online para profesorado y alumnado: puesta en
+      marcha de impresoras que llevan meses sin usarse, diseño 3D en el aula y proyectos
+      STEAM con sentido. Formatos a medida, de una sesión a un curso completo.</p>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">🎓</span>
+          <h3>Formación del profesorado</h3>
+          <p>Cursos para CEP y centros, como los que ya imparto en Andalucía, con material
+          abierto para seguir trabajando después.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">🧑‍🏫</span>
+          <h3>Talleres con alumnado</h3>
+          <p>Sesiones prácticas en tu centro: diseñar, laminar e imprimir una pieza real
+          en la misma mañana.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="icono" aria-hidden="true">🔧</span>
+          <h3>Puesta en marcha del aula maker</h3>
+          <p>Revisión de impresoras, elección de material y plan de uso para que el
+          equipamiento no acabe en un armario.</p>
+        </article>
+      </div>
+      <p style="margin-top:26px">
+        <a class="boton principal" href="#autor">Pedir presupuesto sin compromiso</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- [CAMBIAR] sobre el autor -->
+  <section id="autor">
+    <div class="contenedor">
+      <h2>Quién está detrás</h2>
+      <p class="subtitulo" style="max-width:820px">
+        Soy <strong>Jose Antonio Vacas</strong> (<a href="https://github.com/javacasm">@javacasm</a>),
+        formador en tecnología y formación del profesorado. Llevo años impartiendo cursos de
+        impresión 3D, robótica y programación, y comparto casi todo mi material en abierto
+        porque así es como yo aprendí. Este curso es el que uso en mis clases, mantenido
+        y actualizado en público.
+      </p>
+    </div>
+  </section>
+
+  <!-- [CAMBIAR] preguntas frecuentes -->
+  <section id="faq" class="alterna">
+    <div class="contenedor">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿De verdad es gratis?</summary>
+        <p>Sí. El curso completo está en abierto con licencia CC BY-SA 4.0: puedes leerlo,
+        usarlo en tu aula y adaptarlo citando la fuente. Lo de pago es solo el acompañamiento:
+        cohorte, tutoría y formación para centros.</p>
+      </details>
+      <details>
+        <summary>¿Necesito una impresora para seguir el curso?</summary>
+        <p>Para los primeros bloques, no. Para aprovecharlo de verdad, sí: imprimir se aprende
+        imprimiendo. En la sección «Qué necesitas» tienes la recomendación mínima.</p>
+      </details>
+      <details>
+        <summary>¿Filamento o resina?</summary>
+        <p>Para empezar y para el aula, filamento (FDM): más limpio, más barato y más seguro.
+        La resina da más detalle pero exige ventilación, guantes y gestión de residuos;
+        el curso le dedica su apartado con las precauciones claras.</p>
+      </details>
+      <details>
+        <summary>¿Dais certificado?</summary>
+        <p>El curso abierto no emite certificado. La formación contratada por centros y CEP
+        se certifica por la vía habitual de cada entidad.</p>
+      </details>
+      <details>
+        <summary>Soy un centro y tenemos impresoras sin usar, ¿por dónde empezamos?</summary>
+        <p>Por una sesión de puesta en marcha con el profesorado que las va a usar y un plan
+        de proyectos sencillo para el trimestre. Escríbeme y lo vemos sin compromiso.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer id="legal">
+  <div class="contenedor">
+    <!-- [CAMBIAR] pie y enlaces legales -->
+    <strong>curso3d.es</strong> · Curso abierto de impresión y diseño 3D, de Jose Antonio Vacas (@javacasm).
+    <nav aria-label="Legal">
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.html">Política de privacidad</a>
+      <a href="cookies.html">Política de cookies</a>
+      <a href="https://javacasm.github.io/Curso3D/">El curso</a>
+      <a href="https://github.com/javacasm/Curso3D">Código y fuentes en GitHub</a>
+    </nav>
+    <p>Contenido bajo licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>,
+    salvo que se indique otra cosa. Los nombres de marcas citados pertenecen a sus propietarios;
+    este sitio no está avalado por ellos. Si en el futuro hay enlaces de afiliado, irán marcados como tales.</p>
+    <p>curso3d.es · v0.2.0 · 29 de diciembre de 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var raiz = document.documentElement;
+  // Tema: primera vez sigue al sistema; después recuerda la elección.
+  var temaGuardado = null;
+  try { temaGuardado = localStorage.getItem('landing-tema'); } catch(e){}
+  if (temaGuardado) {
+    raiz.setAttribute('data-tema', temaGuardado);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    raiz.setAttribute('data-tema', 'oscuro');
+  }
+  var btnTema = document.getElementById('btn-tema');
+  function pintarBtnTema(){
+    btnTema.textContent = raiz.getAttribute('data-tema') === 'oscuro' ? '☀️' : '🌙';
+  }
+  pintarBtnTema();
+  btnTema.addEventListener('click', function(){
+    var nuevo = raiz.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro';
+    raiz.setAttribute('data-tema', nuevo);
+    try { localStorage.setItem('landing-tema', nuevo); } catch(e){}
+    pintarBtnTema();
+  });
+  // Tamaño de letra recordado.
+  var letra = 17;
+  try { letra = parseInt(localStorage.getItem('landing-letra') || '17', 10) || 17; } catch(e){}
+  function aplicarLetra(){
+    letra = Math.max(14, Math.min(22, letra));
+    raiz.style.setProperty('--letra', letra + 'px');
+    try { localStorage.setItem('landing-letra', String(letra)); } catch(e){}
+  }
+  aplicarLetra();
+  document.getElementById('btn-mas').addEventListener('click', function(){ letra += 1; aplicarLetra(); });
+  document.getElementById('btn-menos').addEventListener('click', function(){ letra -= 1; aplicarLetra(); });
+})();
+</script>
+</body>
+</html>
